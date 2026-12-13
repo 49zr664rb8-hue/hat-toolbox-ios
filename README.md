@@ -1,6 +1,6 @@
 # Hat 工具箱 · iOS 版
 
-电脑版 Hat 工具箱（单文件 `.hta`）的 iOS 原生版本，SwiftUI + 系统原生控件，**没有 WebView、没有第三方依赖**。
+电脑版 Hat 工具箱（单文件 `.hta`）的 iOS 版本。界面**全部是 Apple 原生控件**（`Form` / `Section` / `NavigationStack` / `TabView` / 标准 `Button`），没有 WebView、没有第三方依赖、没有自绘的装饰层 —— 液态玻璃由 iOS 26 SDK 自动渲染。
 
 ## 功能
 
@@ -19,7 +19,7 @@
 
 1. 在 GitHub 上新建一个仓库（建议 **Private**）；
 2. 把本目录内容推到仓库根目录；
-3. 打开 **Actions → Build iOS IPA → Run workflow**；
+3. 打开 **Actions → Build iOS IPA → Run workflow**（runner 为 `macos-26`，默认 Xcode 26.6 / iOS 26.5 SDK）；
 4. 跑完后在 **Artifacts** 里下载 `HatToolbox-unsigned-ipa`，得到 `HatToolbox-unsigned.ipa`。
 
 工程文件（`.xcodeproj`）由 [XcodeGen](https://github.com/yonaskolb/XcodeGen) 在 CI 里根据 `project.yml` 现场生成，所以不用把 `.xcodeproj` 提交上去，也不会有 pbxproj 冲突。
@@ -52,7 +52,7 @@ xcodegen generate
 open HatToolbox.xcodeproj
 ```
 
-要求：Xcode 15+、iOS 16.0+（`PhotosPicker` 与 `ShareLink` 的下限）。
+要求：**Xcode 26+ / iOS 26.0+**。构建目标是 iOS 26，用 iOS 26 SDK 编译，系统会自动为导航栏、标签栏、按钮、表单套上液态玻璃效果；没有 `UIDesignRequiresCompatibility` 之类的兼容开关。
 
 ## 目录结构
 
