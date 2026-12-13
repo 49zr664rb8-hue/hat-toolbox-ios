@@ -2,19 +2,22 @@ name: Probe
 on:
   workflow_dispatch:
 jobs:
-  macos-latest:
-    runs-on: macos-latest
-    steps:
-      - run: sw_vers; xcodebuild -version
   macos-15:
     runs-on: macos-15
     steps:
-      - run: sw_vers; xcodebuild -version
-  macos-14:
-    runs-on: macos-14
+      - name: list xcodes
+        run: |
+          echo "=== default ==="
+          xcodebuild -version
+          echo "=== installed ==="
+          ls -1 /Applications | grep -i xcode || true
+          echo "=== sdks ==="
+          xcodebuild -showsdks 2>/dev/null | grep -i ios || true
+  macos-26:
+    runs-on: macos-26
     steps:
-      - run: sw_vers; xcodebuild -version
-  macos-13:
-    runs-on: macos-13
-    steps:
-      - run: sw_vers; xcodebuild -version
+      - name: list xcodes
+        run: |
+          xcodebuild -version
+          ls -1 /Applications | grep -i xcode || true
+          xcodebuild -showsdks 2>/dev/null | grep -i ios || true
