@@ -53,8 +53,7 @@ struct QRView: View {
                                 .resizable()
                                 .scaledToFit()
                                 .frame(maxHeight: 240)
-                                .background(Color.white)
-                                .clipShape(RoundedRectangle(cornerRadius: 10))
+                                .clipShape(.rect(cornerRadius: 10))
                             Spacer()
                         }
                         .padding(.vertical, 4)
@@ -76,15 +75,9 @@ struct QRView: View {
                             Label("分享", systemImage: "square.and.arrow.up")
                         }
                     }
-                } else if !text.isEmpty {
-                    Section {
-                        Text("内容过长或为空，无法生成二维码。")
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
-                    }
                 }
             }
-            .navigationTitle("二维码生成器")
+            .navigationTitle("二维码")
             .onAppear { regenerate() }
             .onChange(of: text) { _ in regenerate() }
             .onChange(of: level) { _ in regenerate() }
