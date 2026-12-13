@@ -1,0 +1,14 @@
+# macOS / Xcode
+.DS_Store
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+
+# XcodeGen 生成的工程文件不入库，CI 里现场生成
+*.xcodeproj
+
+# 生成产物
+Payload/
+*.ipa
+*.dSYM
